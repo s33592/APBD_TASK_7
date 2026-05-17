@@ -6,6 +6,7 @@ namespace TASK_7.Models
     public class Component
     {
         [Key]
+        [Column(TypeName = "char(10)")]
         [MaxLength(10)]
         public string Code { get; set; } = string.Empty;
 
@@ -14,16 +15,16 @@ namespace TASK_7.Models
 
         public string Description { get; set; } = string.Empty;
 
-        int ComponentManufacturersId { get; set; }
+        public int ComponentManufacturersId { get; set; }
 
         [ForeignKey(nameof(ComponentManufacturersId))]
         public ComponentManufacturer ComponentManufacturer { get; set; }
-        int ComponentTypesId { get; set; }
+        public int ComponentTypesId { get; set; }
         
         [ForeignKey(nameof(ComponentTypesId))]
         public ComponentType ComponentType { get; set; }
 
-        ICollection<PCComponent> PCComponents = new List<PCComponent>();
+        public ICollection<PCComponent> PCComponents { get; set; } = new List<PCComponent>();
 
     }
 }

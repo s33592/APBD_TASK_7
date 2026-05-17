@@ -8,6 +8,7 @@ namespace TASK_7.Models
         public int PCId { get; set; }
 
         [MaxLength(10)]
+        [Column(TypeName = "char(10)")]
         public string ComponentCode { get; set; } = string.Empty;
         public int Amount { get; set; }
 

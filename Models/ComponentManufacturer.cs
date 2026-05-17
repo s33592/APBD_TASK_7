@@ -15,6 +15,6 @@ namespace TASK_7.Models
 
         public DateOnly FoundationDate { get; set; }
 
-        ICollection<Component> Components = new List<Component>();
+        public ICollection<Component> Components { get; set; } = new List<Component>();
     }
 }

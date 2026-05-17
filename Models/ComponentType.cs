@@ -13,6 +13,6 @@ namespace TASK_7.Models
         [MaxLength(150)]
         public string Name { get; set; } = string.Empty;
 
-        ICollection<Component> Components = new List<Component>();
+        public ICollection<Component> Components { get; set; } = new List<Component>();
     }
 }
