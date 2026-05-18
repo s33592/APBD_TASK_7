@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using TASK_7.DTOs;
 using TASK_7.Services;
+using TASK_7.Exceptions;
 
 namespace TASK_7.Controllers
 {
@@ -18,5 +19,20 @@ namespace TASK_7.Controllers
         public async Task<ActionResult<IEnumerable<PCDto>>> GetPCsAsync() {
             return Ok(await _service.GetPCsAsync());
         }
+
+        [HttpGet("{id:int}/components")]
+        public async Task<ActionResult<IEnumerable<PCComponentDto>>> GetPCComponentsAsync(int id)
+        {
+            try
+            {
+                var PCComponents = await _service.GetPCComponentsAsync(id);
+                return Ok(PCComponents);
+            }
+            catch (NotFoundException e) {
+                return NotFound(e.Message);
+            }
+        }
+
+
     }
 }

@@ -5,6 +5,9 @@ namespace TASK_7.Repositories
 {
     public interface IRepository
     {
-        Task<IEnumerable<PCDto>> GetPcsAsync();
+        Task<IEnumerable<PCDto>> GetPCsAsync();
+
+        Task<IEnumerable<PCComponentDto>> GetPCComponentsAsync(int id);
+
     }
 }
