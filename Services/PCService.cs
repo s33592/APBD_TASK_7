@@ -20,5 +20,9 @@ namespace TASK_7.Services
         public async Task<IEnumerable<PCComponentDto>> GetPCComponentsAsync(int id) { 
             return await _repository.GetPCComponentsAsync(id);
         }
+
+        public async Task<PCDto> AddPCAsync(AddPCDto addRequest) { 
+            return await _repository.AddPCAsync(addRequest);
+        }
     }
 }

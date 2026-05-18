@@ -12,11 +12,12 @@ namespace TASK_7.Controllers
         private readonly IPCService _service;
         public PCController(IPCService service)
         {
-            _service = service; 
+            _service = service;
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<PCDto>>> GetPCsAsync() {
+        public async Task<ActionResult<IEnumerable<PCDto>>> GetPCsAsync()
+        {
             return Ok(await _service.GetPCsAsync());
         }
 
@@ -28,11 +29,17 @@ namespace TASK_7.Controllers
                 var PCComponents = await _service.GetPCComponentsAsync(id);
                 return Ok(PCComponents);
             }
-            catch (NotFoundException e) {
+            catch (NotFoundException e)
+            {
                 return NotFound(e.Message);
             }
         }
 
-
+        [HttpPost]
+        public async Task<ActionResult<PCDto>> AddPCAsync([FromBody] AddPCDto addRequest)
+        {
+            var PC = await _service.AddPCAsync(addRequest);
+            return CreatedAtAction(nameof(GetPCsAsync), new { PC.Id }, PC);
+        }
     }
 }

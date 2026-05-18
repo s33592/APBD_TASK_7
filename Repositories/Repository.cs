@@ -2,6 +2,7 @@
 using TASK_7.DAL;
 using TASK_7.DTOs;
 using TASK_7.Exceptions;
+using TASK_7.Models;
 
 namespace TASK_7.Repositories
 {
@@ -56,6 +57,30 @@ namespace TASK_7.Repositories
                 }).ToListAsync();
 
             return Components;
+        }
+
+        public async Task<PCDto> AddPCAsync(AddPCDto addRequest) {
+            var PC = new PC
+            {
+                Name = addRequest.Name,
+                Weight = addRequest.Weight,
+                Warranty = addRequest.Warranty,
+                CreatedAt = addRequest.CreatedAt,
+                Stock = addRequest.Stock
+            };
+
+            _context.PCs.Add(PC);
+            await _context.SaveChangesAsync();
+
+            return new PCDto
+            {
+                Id = PC.Id,
+                Name = PC.Name,
+                Weight = PC.Weight,
+                Warranty = PC.Warranty,
+                CreatedAt = PC.CreatedAt,
+                Stock = PC.Stock
+             };
         }
     }
 }

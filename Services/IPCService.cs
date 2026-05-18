@@ -8,5 +8,7 @@ namespace TASK_7.Services
         Task<IEnumerable<PCDto>> GetPCsAsync();
 
         Task<IEnumerable<PCComponentDto>> GetPCComponentsAsync(int id);
+
+        Task<PCDto> AddPCAsync(AddPCDto pc);
     }
 }
