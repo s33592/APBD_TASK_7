@@ -1,0 +1,20 @@
+﻿using TASK_7.Repositories;
+using TASK_7.DTOs;
+
+namespace TASK_7.Services
+{
+    public class PCService : IPCService
+    {
+        private readonly IRepository _repository;
+
+        public PCService(IRepository repository)
+        {
+            _repository = repository;
+        }
+
+        public async Task<IEnumerable<PCDto>> GetPCsAsync()
+        {
+            return await _repository.GetPcsAsync();
+        }
+    }
+}

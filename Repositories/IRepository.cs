@@ -1,0 +1,10 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using TASK_7.DTOs;
+
+namespace TASK_7.Repositories
+{
+    public interface IRepository
+    {
+        Task<IEnumerable<PCDto>> GetPcsAsync();
+    }
+}
