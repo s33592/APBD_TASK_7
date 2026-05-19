@@ -45,16 +45,29 @@ namespace TASK_7.Controllers
         [HttpPut("{id:int}")]
         public async Task<ActionResult<PCDto>> UpdatePCAsync(int id, [FromBody] UpdatePCDto updateRequest)
         {
-            try {
+            try
+            {
                 var PC = await _service.UpdatePCAsync(id, updateRequest);
                 return Ok(PC);
             }
-            catch(NotFoundException e)
+            catch (NotFoundException e)
             {
                 return NotFound(e.Message);
             }
         }
 
-
+        [HttpDelete("{id:int}")]
+        public async Task<ActionResult> DeletePCAsync(int id)
+        {
+            try
+            {
+                await _service.DeletePCAsync(id);
+                return NoContent();
+            }
+            catch (NotFoundException e)
+            {
+                return NotFound(e.Message);
+            }
+        }
     }
 }

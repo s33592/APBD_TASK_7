@@ -13,6 +13,6 @@ namespace TASK_7.Services
 
         Task<PCDto> UpdatePCAsync(int id, UpdatePCDto updateRequest);
 
-
+        Task DeletePCAsync(int id);
     }
 }

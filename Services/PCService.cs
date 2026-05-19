@@ -29,5 +29,10 @@ namespace TASK_7.Services
         {
             return await _repository.UpdatePCAsync(id, updateRequest);
         }
+
+        public async Task DeletePCAsync(int id)
+        {
+            await _repository.DeletePCAsync(id);
+        } 
     }
 }

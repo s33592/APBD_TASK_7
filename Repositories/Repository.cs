@@ -107,5 +107,16 @@ namespace TASK_7.Repositories
                 Stock = PC.Stock
             };
         }
+
+        public async Task DeletePCAsync(int id) 
+        {
+            var PC = await _context.PCs.Where(pc => pc.Id == id).FirstOrDefaultAsync();
+
+            if (PC == null)
+                throw new NotFoundException($"PC with id = {id} not found");
+             
+            _context.PCs.Remove(PC);
+            await _context.SaveChangesAsync();
+        }
     }
 }

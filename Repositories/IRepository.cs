@@ -12,5 +12,7 @@ namespace TASK_7.Repositories
         Task<PCDto> AddPCAsync(AddPCDto addRequest);
 
         Task<PCDto> UpdatePCAsync(int id, UpdatePCDto updateRequest);
+
+        Task DeletePCAsync(int id);
     }
 }
