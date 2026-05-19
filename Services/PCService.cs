@@ -24,5 +24,10 @@ namespace TASK_7.Services
         public async Task<PCDto> AddPCAsync(AddPCDto addRequest) { 
             return await _repository.AddPCAsync(addRequest);
         }
+
+        public async Task<PCDto> UpdatePCAsync(int id, UpdatePCDto updateRequest)
+        {
+            return await _repository.UpdatePCAsync(id, updateRequest);
+        }
     }
 }

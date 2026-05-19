@@ -82,5 +82,30 @@ namespace TASK_7.Repositories
                 Stock = PC.Stock
              };
         }
+
+        public async Task<PCDto> UpdatePCAsync(int id, UpdatePCDto updateRequest) { 
+            var PC = await _context.PCs.Where(pc => pc.Id == id).FirstOrDefaultAsync();
+
+            if(PC == null)
+                throw new NotFoundException($"PC with id = {id} not found");
+
+            PC.Name = updateRequest.Name ?? PC.Name;
+            PC.Weight = updateRequest.Weight ?? PC.Weight;
+            PC.Warranty = updateRequest.Warranty ?? PC.Warranty;
+            PC.CreatedAt = updateRequest.CreatedAt ?? PC.CreatedAt;
+            PC.Stock = updateRequest.Stock ?? PC.Stock;
+
+            await _context.SaveChangesAsync();
+
+            return new PCDto
+            {
+                Id = PC.Id,
+                Name = PC.Name,
+                Weight = PC.Weight,
+                Warranty = PC.Warranty,
+                CreatedAt = PC.CreatedAt,
+                Stock = PC.Stock
+            };
+        }
     }
 }

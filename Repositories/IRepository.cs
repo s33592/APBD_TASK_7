@@ -9,6 +9,8 @@ namespace TASK_7.Repositories
 
         Task<IEnumerable<PCComponentDto>> GetPCComponentsAsync(int id);
 
-        Task<PCDto> AddPCAsync(AddPCDto pc);
+        Task<PCDto> AddPCAsync(AddPCDto addRequest);
+
+        Task<PCDto> UpdatePCAsync(int id, UpdatePCDto updateRequest);
     }
 }

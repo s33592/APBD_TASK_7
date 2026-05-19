@@ -41,5 +41,20 @@ namespace TASK_7.Controllers
             var PC = await _service.AddPCAsync(addRequest);
             return CreatedAtAction(nameof(GetPCsAsync), new { PC.Id }, PC);
         }
+
+        [HttpPut("{id:int}")]
+        public async Task<ActionResult<PCDto>> UpdatePCAsync(int id, [FromBody] UpdatePCDto updateRequest)
+        {
+            try {
+                var PC = await _service.UpdatePCAsync(id, updateRequest);
+                return Ok(PC);
+            }
+            catch(NotFoundException e)
+            {
+                return NotFound(e.Message);
+            }
+        }
+
+
     }
 }
